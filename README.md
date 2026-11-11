@@ -20,7 +20,7 @@
 ## 빠른 시작
 
 ```bash
-git clone <저장소 주소> ~/dosont_ws && cd ~/dosont_ws   # 저장소 루트가 곧 colcon 워크스페이스
+git clone git@github.com:DJY0404/docent_robot.git ~/dosont_ws && cd ~/dosont_ws   # 저장소 루트가 곧 colcon 워크스페이스
 source /opt/ros/lyrical/setup.bash
 colcon build --symlink-install --packages-select docent_robot
 source install/setup.bash
