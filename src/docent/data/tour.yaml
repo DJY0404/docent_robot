@@ -1,0 +1,18 @@
+# 작품 순회 데이터 (자동 생성: tools/generate_assets.py). 좌표는 지도(map) 기준이다.
+#   지도 = 월드 + (3.5, 3.2) (SLAM 시작 위치 = HOME). 저장된 지도와 5 cm 이내로 맞는 것을 확인했다.
+#   전시 지점: x, y = 1순위 정차점(먼저 닿는 쪽 옆), alt = 2순위(반대편 옆). 방향은 관람 띠를 바라본다.
+frame_id: map
+
+points:
+  ENTRANCE: {name: 입구, x: 3.5, y: -0.2, yaw_deg: 90}
+  HOME: {name: 대기 위치, x: 0.0, y: 0.0, yaw_deg: 0}
+  CALL_A: {name: 호출 A, x: 1.0, y: 1.7, yaw_deg: 0}
+  CALL_B: {name: 호출 B, x: 6.0, y: 5.0, yaw_deg: 0}
+  E1: {name: 전시 1, x: -1.7, y: 0.13, yaw_deg: 72, alt: {x: -1.7, y: 2.27, yaw_deg: -72}}
+  E2: {name: 전시 2, x: -1.7, y: 4.13, yaw_deg: 72, alt: {x: -1.7, y: 6.27, yaw_deg: -72}}
+  E3: {name: 전시 3, x: 2.43, y: 6.9, yaw_deg: -18, alt: {x: 4.57, y: 6.9, yaw_deg: -162}}
+  E4: {name: 전시 4, x: 8.7, y: 6.27, yaw_deg: -108, alt: {x: 8.7, y: 4.13, yaw_deg: 108}}
+  E5: {name: 전시 5, x: 8.7, y: 2.27, yaw_deg: -108, alt: {x: 8.7, y: 0.13, yaw_deg: 108}}
+
+# 방문 순서 (시계 방향). 같은 지점을 여러 번 써도 된다.
+tour: [ENTRANCE, E1, E2, E3, E4, E5, ENTRANCE, HOME]

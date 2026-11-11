@@ -1,0 +1,19 @@
+# colcon 빌드 결과물
+build/
+install/
+log/
+__pycache__/
+*.pyc
+
+# 시험 로그 (tools/run_tour_test.sh 출력)
+test_logs/
+
+# 개인용 문서 (저장소에 올리지 않음)
+HANDOFF.md
+notes/
+
+# 기타
+frames_*.gv
+frames_*.pdf
+*.bak*
+*.log

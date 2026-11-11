@@ -1,0 +1,54 @@
+# 전시 지점 데이터 (설계 좌표 = Gazebo 월드 기준).
+# 주의: Nav2에 쓰는 좌표는 지도(map) 기준이다. SLAM 후 RViz Publish Point 로 측정해 pose 를 덮어쓴다.
+frame_note: world-design-coordinates-provisional
+exhibits:
+  - id: E1
+    name: (전시 이름)
+    pose: {x: -5.2, y: -3.07, yaw_deg: 72}       # 1순위 정차점 (먼저 닿는 쪽 옆)
+    alt_pose: {x: -5.2, y: -0.93, yaw_deg: -72}   # 2순위 정차점 (반대편 옆)
+    view_band: [-5.45, -4.25, -2.6, -1.4]   # 관람 띠 xmin, xmax, ymin, ymax (키프아웃)
+    summary: (30초 안팎의 요약)
+    details: (더 자세한 설명)
+    kids_summary: (어린이용 요약)
+    sources: []
+  - id: E2
+    name: (전시 이름)
+    pose: {x: -5.2, y: 0.93, yaw_deg: 72}       # 1순위 정차점 (먼저 닿는 쪽 옆)
+    alt_pose: {x: -5.2, y: 3.07, yaw_deg: -72}   # 2순위 정차점 (반대편 옆)
+    view_band: [-5.45, -4.25, 1.4, 2.6]   # 관람 띠 xmin, xmax, ymin, ymax (키프아웃)
+    summary: (30초 안팎의 요약)
+    details: (더 자세한 설명)
+    kids_summary: (어린이용 요약)
+    sources: []
+  - id: E3
+    name: (전시 이름)
+    pose: {x: -1.07, y: 3.7, yaw_deg: -18}       # 1순위 정차점 (먼저 닿는 쪽 옆)
+    alt_pose: {x: 1.07, y: 3.7, yaw_deg: -162}   # 2순위 정차점 (반대편 옆)
+    view_band: [-0.6, 0.6, 2.75, 3.95]   # 관람 띠 xmin, xmax, ymin, ymax (키프아웃)
+    summary: (30초 안팎의 요약)
+    details: (더 자세한 설명)
+    kids_summary: (어린이용 요약)
+    sources: []
+  - id: E4
+    name: (전시 이름)
+    pose: {x: 5.2, y: 3.07, yaw_deg: -108}       # 1순위 정차점 (먼저 닿는 쪽 옆)
+    alt_pose: {x: 5.2, y: 0.93, yaw_deg: 108}   # 2순위 정차점 (반대편 옆)
+    view_band: [4.25, 5.45, 1.4, 2.6]   # 관람 띠 xmin, xmax, ymin, ymax (키프아웃)
+    summary: (30초 안팎의 요약)
+    details: (더 자세한 설명)
+    kids_summary: (어린이용 요약)
+    sources: []
+  - id: E5
+    name: (전시 이름)
+    pose: {x: 5.2, y: -0.93, yaw_deg: -108}       # 1순위 정차점 (먼저 닿는 쪽 옆)
+    alt_pose: {x: 5.2, y: -3.07, yaw_deg: 108}   # 2순위 정차점 (반대편 옆)
+    view_band: [4.25, 5.45, -2.6, -1.4]   # 관람 띠 xmin, xmax, ymin, ymax (키프아웃)
+    summary: (30초 안팎의 요약)
+    details: (더 자세한 설명)
+    kids_summary: (어린이용 요약)
+    sources: []
+points:
+  ENTRANCE: {x: 0.0, y: -3.4, yaw_deg: 90}
+  HOME: {x: -3.5, y: -3.2, yaw_deg: 0}
+  CALL_A: {x: -2.5, y: -1.5, yaw_deg: 0}
+  CALL_B: {x: 2.5, y: 1.8, yaw_deg: 0}

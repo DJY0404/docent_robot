@@ -1,0 +1,561 @@
+<?xml version="1.0" ?>
+<!-- 자동 생성 파일: tools/generate_assets.py 를 수정하고 다시 실행하세요. -->
+<sdf version="1.10">
+  <world name="museum">
+    <physics name="default_physics" type="ode">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.4 0.3 -1</direction>
+    </light>
+
+    <model name="floor">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry>
+          <material><ambient>0.65 0.65 0.68 1</ambient><diffuse>0.65 0.65 0.68 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_north">
+      <static>true</static>
+      <pose>0 4.6 1 0 0 0</pose>
+      <link name="link">
+      <collision name="collision">
+        <geometry><box><size>12.4 0.2 2</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>12.4 0.2 2</size></box></geometry>
+        <material>
+          <ambient>0.92 0.92 0.9 1</ambient>
+          <diffuse>0.92 0.92 0.9 1</diffuse>
+        </material>
+      </visual>
+      </link>
+    </model>
+    <model name="wall_south_west">
+      <static>true</static>
+      <pose>-3.475 -4.6 1 0 0 0</pose>
+      <link name="link">
+      <collision name="collision">
+        <geometry><box><size>5.45 0.2 2</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>5.45 0.2 2</size></box></geometry>
+        <material>
+          <ambient>0.92 0.92 0.9 1</ambient>
+          <diffuse>0.92 0.92 0.9 1</diffuse>
+        </material>
+      </visual>
+      </link>
+    </model>
+    <model name="wall_south_east">
+      <static>true</static>
+      <pose>3.475 -4.6 1 0 0 0</pose>
+      <link name="link">
+      <collision name="collision">
+        <geometry><box><size>5.45 0.2 2</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>5.45 0.2 2</size></box></geometry>
+        <material>
+          <ambient>0.92 0.92 0.9 1</ambient>
+          <diffuse>0.92 0.92 0.9 1</diffuse>
+        </material>
+      </visual>
+      </link>
+    </model>
+    <model name="wall_west">
+      <static>true</static>
+      <pose>-6.1 0 1 0 0 0</pose>
+      <link name="link">
+      <collision name="collision">
+        <geometry><box><size>0.2 9 2</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.2 9 2</size></box></geometry>
+        <material>
+          <ambient>0.92 0.92 0.9 1</ambient>
+          <diffuse>0.92 0.92 0.9 1</diffuse>
+        </material>
+      </visual>
+      </link>
+    </model>
+    <model name="wall_east">
+      <static>true</static>
+      <pose>6.1 0 1 0 0 0</pose>
+      <link name="link">
+      <collision name="collision">
+        <geometry><box><size>0.2 9 2</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.2 9 2</size></box></geometry>
+        <material>
+          <ambient>0.92 0.92 0.9 1</ambient>
+          <diffuse>0.92 0.92 0.9 1</diffuse>
+        </material>
+      </visual>
+      </link>
+    </model>
+    <model name="island">
+      <static>true</static>
+      <pose>0 0 0.45 0 0 0</pose>
+      <link name="link">
+      <collision name="collision">
+        <geometry><box><size>2 1 0.9</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>2 1 0.9</size></box></geometry>
+        <material>
+          <ambient>0.55 0.45 0.35 1</ambient>
+          <diffuse>0.55 0.45 0.35 1</diffuse>
+        </material>
+      </visual>
+      </link>
+    </model>
+    <model name="bench_1">
+      <static>true</static>
+      <pose>-4.9 -4.2 0.225 0 0 0</pose>
+      <link name="link">
+      <collision name="collision">
+        <geometry><box><size>1.5 0.5 0.45</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>1.5 0.5 0.45</size></box></geometry>
+        <material>
+          <ambient>0.45 0.3 0.2 1</ambient>
+          <diffuse>0.45 0.3 0.2 1</diffuse>
+        </material>
+      </visual>
+      </link>
+    </model>
+    <model name="bench_2">
+      <static>true</static>
+      <pose>-3 -4.2 0.225 0 0 0</pose>
+      <link name="link">
+      <collision name="collision">
+        <geometry><box><size>1.5 0.5 0.45</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>1.5 0.5 0.45</size></box></geometry>
+        <material>
+          <ambient>0.45 0.3 0.2 1</ambient>
+          <diffuse>0.45 0.3 0.2 1</diffuse>
+        </material>
+      </visual>
+      </link>
+    </model>
+    <model name="exhibit_E1">
+      <static>true</static>
+      <pose>-5.7 -2 0.5 0 0 0</pose>
+      <link name="link">
+      <collision name="collision">
+        <geometry><box><size>0.5 1.2 1</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.5 1.2 1</size></box></geometry>
+        <material>
+          <ambient>0.78 0.78 0.75 1</ambient>
+          <diffuse>0.78 0.78 0.75 1</diffuse>
+        </material>
+      </visual>
+      <visual name="sign_plate">
+        <pose>0.256 0 0.12 0 0 0</pose>
+        <geometry><box><size>0.012 0.4 0.3</size></box></geometry>
+        <material>
+          <ambient>0.85 0.15 0.15 1</ambient>
+          <diffuse>0.85 0.15 0.15 1</diffuse>
+        </material>
+      </visual>
+      <visual name="sign_bar_1">
+        <pose>0.268 0 0.12 0 0 0</pose>
+        <geometry><box><size>0.012 0.03 0.16</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+        </material>
+      </visual>
+      </link>
+    </model>
+    <model name="stand_E1">
+      <static>true</static>
+      <pose>-5.2 -3.07 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.15</radius><length>0.004</length></cylinder></geometry>
+          <material>
+          <ambient>0.85 0.15 0.15 1</ambient>
+          <diffuse>0.85 0.15 0.15 1</diffuse>
+        </material>
+        </visual>
+      </link>
+    </model>
+    <model name="stand_E1_alt">
+      <static>true</static>
+      <pose>-5.2 -0.93 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.15</radius><length>0.004</length></cylinder></geometry>
+          <material>
+          <ambient>0.925 0.575 0.575 1</ambient>
+          <diffuse>0.925 0.575 0.575 1</diffuse>
+        </material>
+        </visual>
+      </link>
+    </model>
+    <model name="exhibit_E2">
+      <static>true</static>
+      <pose>-5.7 2 0.5 0 0 0</pose>
+      <link name="link">
+      <collision name="collision">
+        <geometry><box><size>0.5 1.2 1</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.5 1.2 1</size></box></geometry>
+        <material>
+          <ambient>0.78 0.78 0.75 1</ambient>
+          <diffuse>0.78 0.78 0.75 1</diffuse>
+        </material>
+      </visual>
+      <visual name="sign_plate">
+        <pose>0.256 0 0.12 0 0 0</pose>
+        <geometry><box><size>0.012 0.4 0.3</size></box></geometry>
+        <material>
+          <ambient>0.95 0.55 0.1 1</ambient>
+          <diffuse>0.95 0.55 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="sign_bar_1">
+        <pose>0.268 -0.035 0.12 0 0 0</pose>
+        <geometry><box><size>0.012 0.03 0.16</size></box></geometry>
+        <material>
+          <ambient>0.05 0.05 0.05 1</ambient>
+          <diffuse>0.05 0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+      <visual name="sign_bar_2">
+        <pose>0.268 0.035 0.12 0 0 0</pose>
+        <geometry><box><size>0.012 0.03 0.16</size></box></geometry>
+        <material>
+          <ambient>0.05 0.05 0.05 1</ambient>
+          <diffuse>0.05 0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+      </link>
+    </model>
+    <model name="stand_E2">
+      <static>true</static>
+      <pose>-5.2 0.93 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.15</radius><length>0.004</length></cylinder></geometry>
+          <material>
+          <ambient>0.95 0.55 0.1 1</ambient>
+          <diffuse>0.95 0.55 0.1 1</diffuse>
+        </material>
+        </visual>
+      </link>
+    </model>
+    <model name="stand_E2_alt">
+      <static>true</static>
+      <pose>-5.2 3.07 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.15</radius><length>0.004</length></cylinder></geometry>
+          <material>
+          <ambient>0.975 0.775 0.55 1</ambient>
+          <diffuse>0.975 0.775 0.55 1</diffuse>
+        </material>
+        </visual>
+      </link>
+    </model>
+    <model name="exhibit_E3">
+      <static>true</static>
+      <pose>0 4.2 0.5 0 0 0</pose>
+      <link name="link">
+      <collision name="collision">
+        <geometry><box><size>1.2 0.5 1</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>1.2 0.5 1</size></box></geometry>
+        <material>
+          <ambient>0.78 0.78 0.75 1</ambient>
+          <diffuse>0.78 0.78 0.75 1</diffuse>
+        </material>
+      </visual>
+      <visual name="sign_plate">
+        <pose>0 -0.256 0.12 0 0 0</pose>
+        <geometry><box><size>0.4 0.012 0.3</size></box></geometry>
+        <material>
+          <ambient>0.15 0.65 0.25 1</ambient>
+          <diffuse>0.15 0.65 0.25 1</diffuse>
+        </material>
+      </visual>
+      <visual name="sign_bar_1">
+        <pose>-0.07 -0.268 0.12 0 0 0</pose>
+        <geometry><box><size>0.03 0.012 0.16</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="sign_bar_2">
+        <pose>0 -0.268 0.12 0 0 0</pose>
+        <geometry><box><size>0.03 0.012 0.16</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="sign_bar_3">
+        <pose>0.07 -0.268 0.12 0 0 0</pose>
+        <geometry><box><size>0.03 0.012 0.16</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+        </material>
+      </visual>
+      </link>
+    </model>
+    <model name="stand_E3">
+      <static>true</static>
+      <pose>-1.07 3.7 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.15</radius><length>0.004</length></cylinder></geometry>
+          <material>
+          <ambient>0.15 0.65 0.25 1</ambient>
+          <diffuse>0.15 0.65 0.25 1</diffuse>
+        </material>
+        </visual>
+      </link>
+    </model>
+    <model name="stand_E3_alt">
+      <static>true</static>
+      <pose>1.07 3.7 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.15</radius><length>0.004</length></cylinder></geometry>
+          <material>
+          <ambient>0.575 0.825 0.625 1</ambient>
+          <diffuse>0.575 0.825 0.625 1</diffuse>
+        </material>
+        </visual>
+      </link>
+    </model>
+    <model name="exhibit_E4">
+      <static>true</static>
+      <pose>5.7 2 0.5 0 0 0</pose>
+      <link name="link">
+      <collision name="collision">
+        <geometry><box><size>0.5 1.2 1</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.5 1.2 1</size></box></geometry>
+        <material>
+          <ambient>0.78 0.78 0.75 1</ambient>
+          <diffuse>0.78 0.78 0.75 1</diffuse>
+        </material>
+      </visual>
+      <visual name="sign_plate">
+        <pose>-0.256 0 0.12 0 0 0</pose>
+        <geometry><box><size>0.012 0.4 0.3</size></box></geometry>
+        <material>
+          <ambient>0.15 0.35 0.85 1</ambient>
+          <diffuse>0.15 0.35 0.85 1</diffuse>
+        </material>
+      </visual>
+      <visual name="sign_bar_1">
+        <pose>-0.268 -0.105 0.12 0 0 0</pose>
+        <geometry><box><size>0.012 0.03 0.16</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="sign_bar_2">
+        <pose>-0.268 -0.035 0.12 0 0 0</pose>
+        <geometry><box><size>0.012 0.03 0.16</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="sign_bar_3">
+        <pose>-0.268 0.035 0.12 0 0 0</pose>
+        <geometry><box><size>0.012 0.03 0.16</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="sign_bar_4">
+        <pose>-0.268 0.105 0.12 0 0 0</pose>
+        <geometry><box><size>0.012 0.03 0.16</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+        </material>
+      </visual>
+      </link>
+    </model>
+    <model name="stand_E4">
+      <static>true</static>
+      <pose>5.2 3.07 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.15</radius><length>0.004</length></cylinder></geometry>
+          <material>
+          <ambient>0.15 0.35 0.85 1</ambient>
+          <diffuse>0.15 0.35 0.85 1</diffuse>
+        </material>
+        </visual>
+      </link>
+    </model>
+    <model name="stand_E4_alt">
+      <static>true</static>
+      <pose>5.2 0.93 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.15</radius><length>0.004</length></cylinder></geometry>
+          <material>
+          <ambient>0.575 0.675 0.925 1</ambient>
+          <diffuse>0.575 0.675 0.925 1</diffuse>
+        </material>
+        </visual>
+      </link>
+    </model>
+    <model name="exhibit_E5">
+      <static>true</static>
+      <pose>5.7 -2 0.5 0 0 0</pose>
+      <link name="link">
+      <collision name="collision">
+        <geometry><box><size>0.5 1.2 1</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.5 1.2 1</size></box></geometry>
+        <material>
+          <ambient>0.78 0.78 0.75 1</ambient>
+          <diffuse>0.78 0.78 0.75 1</diffuse>
+        </material>
+      </visual>
+      <visual name="sign_plate">
+        <pose>-0.256 0 0.12 0 0 0</pose>
+        <geometry><box><size>0.012 0.4 0.3</size></box></geometry>
+        <material>
+          <ambient>0.55 0.2 0.75 1</ambient>
+          <diffuse>0.55 0.2 0.75 1</diffuse>
+        </material>
+      </visual>
+      <visual name="sign_bar_1">
+        <pose>-0.268 -0.14 0.12 0 0 0</pose>
+        <geometry><box><size>0.012 0.03 0.16</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="sign_bar_2">
+        <pose>-0.268 -0.07 0.12 0 0 0</pose>
+        <geometry><box><size>0.012 0.03 0.16</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="sign_bar_3">
+        <pose>-0.268 0 0.12 0 0 0</pose>
+        <geometry><box><size>0.012 0.03 0.16</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="sign_bar_4">
+        <pose>-0.268 0.07 0.12 0 0 0</pose>
+        <geometry><box><size>0.012 0.03 0.16</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="sign_bar_5">
+        <pose>-0.268 0.14 0.12 0 0 0</pose>
+        <geometry><box><size>0.012 0.03 0.16</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+        </material>
+      </visual>
+      </link>
+    </model>
+    <model name="stand_E5">
+      <static>true</static>
+      <pose>5.2 -0.93 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.15</radius><length>0.004</length></cylinder></geometry>
+          <material>
+          <ambient>0.55 0.2 0.75 1</ambient>
+          <diffuse>0.55 0.2 0.75 1</diffuse>
+        </material>
+        </visual>
+      </link>
+    </model>
+    <model name="stand_E5_alt">
+      <static>true</static>
+      <pose>5.2 -3.07 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.15</radius><length>0.004</length></cylinder></geometry>
+          <material>
+          <ambient>0.775 0.6 0.875 1</ambient>
+          <diffuse>0.775 0.6 0.875 1</diffuse>
+        </material>
+        </visual>
+      </link>
+    </model>
+    <model name="mark_HOME">
+      <static>true</static>
+      <pose>-3.5 -3.2 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.15</radius><length>0.004</length></cylinder></geometry>
+          <material>
+          <ambient>0.3 0.3 0.3 1</ambient>
+          <diffuse>0.3 0.3 0.3 1</diffuse>
+        </material>
+        </visual>
+      </link>
+    </model>
+    <model name="mark_ENTRANCE">
+      <static>true</static>
+      <pose>0 -3.4 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.15</radius><length>0.004</length></cylinder></geometry>
+          <material>
+          <ambient>0.3 0.3 0.3 1</ambient>
+          <diffuse>0.3 0.3 0.3 1</diffuse>
+        </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>
