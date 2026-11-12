@@ -13,6 +13,7 @@
 | [`src/docent/`](src/docent/) | ROS 2 패키지 `docent_robot`: 로봇·월드 생성기, launch, Nav2 설정, 작품 순회 노드, 시험. 자세한 내용은 [패키지 README](src/docent/README.md) |
 | [`docs/project-plan.md`](docs/project-plan.md) | 기획서: 기능 범위(F1~F8), 시스템 설계, 일정 |
 | [`docs/world-design.md`](docs/world-design.md) | 박물관 월드와 로봇 설계 |
+| [`docs/dev-guidelines.md`](docs/dev-guidelines.md) | 개발 기준: ROS 2 / 순수 파이썬 / C++ 나누기 |
 | [`COMMANDS.md`](COMMANDS.md) | 실행 명령 모음: 빌드, 시뮬레이션, Nav2, 순회, SLAM, 시험 |
 | [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md) | 문제 해결 기록: 증상 → 원인 → 해결 → 교훈 |
 | [`WORKLOG.md`](WORKLOG.md) | 작업 기록: 설계 변경 이유와 시험 결과 |
