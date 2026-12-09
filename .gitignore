@@ -17,3 +17,4 @@ frames_*.gv
 frames_*.pdf
 *.bak*
 *.log
+.vscode/

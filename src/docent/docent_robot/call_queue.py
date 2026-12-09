@@ -8,24 +8,20 @@ class CallQueue:
     current: str | None = None
 
     def add(self,place):
-        if not self.call_queue:
-            self.call_queue.append(place)
-            return True
-        else:
-            if place in self.call_queue:
-                return False
-
-            else:
-                self.call_queue.append(place)
-                return True
-
-
-
+        if place == self.current or place in self.call_queue:
+            return False
+        self.call_queue.append(place)
+        return True
+        
     def next(self):
-        pass
+        if not self.call_queue:
+            return None
+        self.current = self.call_queue.popleft()
+        return self.current
 
     def done(self):
-        pass
+        self.current = None
 
     def clear(self):
-        pass 
+        self.current = None
+        self.call_queue.clear()
