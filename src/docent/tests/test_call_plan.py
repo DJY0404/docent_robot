@@ -12,7 +12,9 @@ class CallTests(unittest.TestCase):
         q = CallQueue()                       # 1. 준비
         q.add('E1')                           # 2. 실행
         q.add('E4')
+        self.assertEqual(len(q),2)
         self.assertEqual(q.next(), 'E1')      # 3. 확인
+        self.assertEqual(len(q), 1)       # 꺼냈으니 하나 남음
         self.assertEqual(q.next(), 'E4')
         self.assertIsNone(q.next())
     

@@ -5,8 +5,11 @@ from dataclasses import dataclass, field
 @dataclass
 class CallQueue:
     call_queue: deque = field(default_factory=deque)
-    current: str | None = None
+    current: object = None
 
+    def __len__(self):
+        return len(self.call_queue)
+    
     def add(self,place):
         if place == self.current or place in self.call_queue:
             return False
