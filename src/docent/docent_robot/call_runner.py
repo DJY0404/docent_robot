@@ -1,7 +1,6 @@
 import time
 from docent_robot.tour_runner import run_tour, default_ask_text
 
-
 def call_tour(
     call_queue,
     home,
@@ -25,11 +24,12 @@ def call_tour(
     ask_text=default_ask_text,
     spot_ok=None,
     keep_running=lambda: True,
+    ack_canceled=lambda: None
 ):
     at_home = True
     def go_to(stop,greet = True):
  
-        run_tour(
+        return run_tour(
                 nav,
                 [stop],
                 make_pose,
@@ -38,7 +38,7 @@ def call_tour(
                 max_retries=max_retries,
                 feedback_period=feedback_period,
                 status=status,
-                cancelled=cancelled,
+                cancelled=cancelled if greet else (lambda : cancelled() or len(call_queue)>0),
                 spin=spin,
                 on_arrive=on_arrive if greet else None,
                 now=now,
@@ -52,17 +52,22 @@ def call_tour(
             )
     
     while keep_running():
+        if cancelled():
+            call_queue.clear()
+            ack_canceled()
+            status('CALL_CANCELED')
+            
+        
         stop = call_queue.next()
         
         
         if stop is None:
             if not at_home:
-                go_to(home,greet=False)
-                at_home =True
+                result = go_to(home,greet=False)
+                at_home =result.ok
             spin(0.1)
             continue
         go_to(stop)
         at_home = False
         call_queue.done()
-        
-    
+

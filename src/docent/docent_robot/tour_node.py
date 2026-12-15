@@ -36,13 +36,13 @@ class TourNavigator(BasicNavigator):
     그래서 같은 노드에 서비스·구독을 만들어 두면, 이동 중에도 취소 요청과 새 비용지도를 받는다.
     """
 
-    def __init__(self):
-        super().__init__(node_name='tour_navigator')
+    def __init__(self,node_name='tour_navigator',prefix='/tour'):
+        super().__init__(node_name=node_name)
         self._cancel_requested = False
         self._grid = None
-        self._status_pub = self.create_publisher(String, '/tour/status', 10)
-        self._say_pub = self.create_publisher(String, '/tour/say', 10)
-        self.create_service(Trigger, '/tour/cancel', self._on_cancel)
+        self._status_pub = self.create_publisher(String, f'{prefix}/status', 10)
+        self._say_pub = self.create_publisher(String, f'{prefix}/say', 10)
+        self.create_service(Trigger, f'{prefix}/cancel', self._on_cancel)
         # Nav2 비용지도는 'transient local'(늦게 구독해도 마지막 값을 받음)로 발행된다. 같은 QoS 로 받는다.
         qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL,
                          reliability=ReliabilityPolicy.RELIABLE)
@@ -139,7 +139,7 @@ def main(args=None):
         )
         exit_code = 0 if result.ok else 2
     except KeyboardInterrupt:
-        nav.get_logger().warn('Ctrl+C: 이동을 취소합니다')
+        nav.get_logger().warning('Ctrl+C: 이동을 취소합니다')
         nav.cancelTask()
         exit_code = 130
     finally:
