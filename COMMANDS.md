@@ -77,7 +77,6 @@ ros2 run docent_robot tour_node --ros-args -p use_sim_time:=true -p dwell_sec:=3
 
 ---
 
----
 
 ## 2-1. 호출 실행: 관람객이 부르면 그 작품으로 이동
 
