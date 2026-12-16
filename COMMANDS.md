@@ -77,6 +77,41 @@ ros2 run docent_robot tour_node --ros-args -p use_sim_time:=true -p dwell_sec:=3
 
 ---
 
+---
+
+## 2-1. 호출 실행: 관람객이 부르면 그 작품으로 이동
+
+터미널 1~3(Gazebo, Nav2, RViz)은 2장과 같다. 터미널 4만 `tour_node` 대신 `call_node`를 켠다.
+
+### 터미널 4: 호출 노드
+```bash
+ros2 run docent_robot call_node --ros-args -p use_sim_time:=true -r /call/request:=/clicked_point
+```
+- `-r /call/request:=/clicked_point`: RViz **Publish Point**로 클릭한 위치를 호출로 받는다.
+- `max_dist`(기본 1.5 m): 클릭한 위치가 작품에서 이 거리 안이어야 그 작품 호출로 본다.
+
+### 호출하기
+RViz 툴바 **Publish Point** → 작품 앞(관람 띠 근처)을 클릭한다. 툴바에 없으면 오른쪽 끝 `+`로 추가한다.
+
+### 확인·조작 (새 터미널)
+```bash
+ros2 topic echo /call/status     # QUEUED / REJECTED / MOVING / ARRIVED / CALL_CANCELED ...
+```
+```bash
+ros2 topic echo /call/say        # 도착 인사, 비켜 달라는 말
+```
+```bash
+ros2 service call /call/cancel std_srvs/srv/Trigger    # 이동 취소 + 대기열 비우기 → HOME 복귀
+```
+
+| 상태 | 뜻 |
+|---|---|
+| `QUEUED E3` | 대기열에 들어감 |
+| `REJECTED not_near_exhibit` | 클릭한 곳 근처에 작품이 없음 |
+| `REJECTED duplicate E3` | 이미 대기 중이거나 가는 중인 작품 |
+| `CALL_CANCELED` | 취소 처리 끝 (대기열 비움) |
+
+동작: 대기열 순서대로 작품에 가서 인사하고 `dwell_sec` 동안 머문다. 대기열이 비면 HOME으로 돌아간다(인사·대기 없음). HOME으로 가는 중에 호출이 오면 멈추고 그 작품으로 간다.
 ## 3. 순회 중 확인·조작 (새 터미널)
 
 ```bash
